@@ -596,7 +596,7 @@ const WEB = window.ZEN_WEB || null;   // お試しWeb版だけに入っている
 
 /* ========================= 設定 ========================= */
 const GAME_TITLE = 'ぜんのせ！';
-const VERSION = 'v0.11.3';
+const VERSION = 'v0.11.4';
 const SITE_URL = 'https://kinop420.github.io/zennose/';
 const UNIT_CM = 8;                        // 1ワールド単位 = 8cm（具を大きくしたぶん、同じ盛りでも数字が変わらないように合わせた）
 const SOUP_Y = 1.0, RIM_Y = 1.5;
@@ -1823,7 +1823,7 @@ const Log = (() => {
   const GAP = 30 * 60e3, IDLE = 30e3, rid = () => { const a = new Uint8Array(9); crypto.getRandomValues(a); return btoa(String.fromCharCode(...a)).replace(/\+/g, '-').replace(/\//g, '_'); };
   const solo = !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)), ua = navigator.userAgent, q = new URLSearchParams(location.search);
   const plat = (/iPhone|iPad|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : 'pc') + (/ Line\//.test(ua) ? '-line' : /Instagram/.test(ua) ? '-insta' : /FBAN|FBAV/.test(ua) ? '-fb' : /Twitter/.test(ua) ? '-x' : /TikTok|musical_ly/.test(ua) ? '-tiktok' : '') + (solo ? '-home' : '');
-  let uid = store.get('uid', ''), sid = '', buf = store.get('logq', []), timer = 0, act = 0, input = Date.now(), hid = 0, day = '', cur = null, errs = 0, fn = 0, ft = 0, busy = false;
+  let uid = store.get('uid', ''), sid = '', buf = store.get('logq', []), timer = 0, act = 0, input = Date.now(), hid = Date.now(), day = '', cur = null, errs = 0, fn = 0, ft = 0, busy = false;
   if (!uid && solo) { const m = /[#&]h=([\w-]{12})/.exec(location.hash); if (m) uid = m[1]; }   // ホーム画面に置いたとき、同じ人として数える（iPhoneは保存場所が別になるため）
   if (!uid) uid = rid(); store.set('uid', uid);
   if (q.get('f')) store.set('from', q.get('f').replace(/[^\w-]/g, '').slice(0, 12)); if (q.has('me')) store.set('own', q.get('me') === '0' ? 0 : 1);   // ?me=1 で開いた人（作った人）は数えない
@@ -1898,11 +1898,13 @@ const CITY = (() => {
 })();
 
 /* ========================= スプライトと顔 ========================= */
+let softDraw = false;   // true：取り置きの絵を、端末の都合で消えない描き方で作る（21b_guard.js が切りかえる）
+const paper = (c) => c.getContext('2d', softDraw ? { willReadFrequently: true } : undefined);
 // res：アップで映るもの用に、少し細かく描いておく倍率（表示の大きさは変わらない）
 function makeSprite(x0, x1, y0, y1, pxu, fn, res) {
   const q = DPR * (res || 1), cw = (x1 - x0) * pxu, ch = (y1 - y0) * pxu, c = document.createElement('canvas');
   c.width = Math.max(1, Math.ceil(cw * q)); c.height = Math.max(1, Math.ceil(ch * q));
-  const g = c.getContext('2d'), k = pxu * q;
+  const g = paper(c), k = pxu * q;
   g.setTransform(k, 0, 0, -k, -x0 * k, y1 * k); g.lineJoin = 'round'; g.lineCap = 'round'; fn(g);
   return { c, cw, ch, ax: -x0 * pxu, ay: y1 * pxu };
 }
@@ -2000,13 +2002,13 @@ function drawFace(g, def, scale, expr, lx, ly, pxu) {
   g.restore();
 }
 function makeSteamImg() {
-  const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+  const c = document.createElement('canvas'); c.width = c.height = 64; const g = paper(c);
   g.fillStyle = rgrad(g, 32, 32, 0, 32, [[0, 'rgba(255,255,255,1)'], [0.5, 'rgba(255,255,255,0.45)'], [1, 'rgba(255,255,255,0)']]);
   g.fillRect(0, 0, 64, 64); return c;
 }
 // 図鑑やプレビュー用：キャンバスに具＋顔を描く
 function drawPortrait(c, def, expr, sizePx, silhouette) {
-  const g = c.getContext('2d'); c.width = sizePx * DPR; c.height = sizePx * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, sizePx, sizePx);
+  const g = paper(c); c.width = sizePx * DPR; c.height = sizePx * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, sizePx, sizePx);
   const b = partsBounds(def.parts(1)), pxu = Math.min((sizePx * 0.8) / (b.x1 - b.x0), (sizePx * 0.8) / (b.y1 - b.y0));
   const sp = itemSprite(def, 1, hashStr(def.id), pxu), ox = sizePx / 2 - ((b.x0 + b.x1) / 2) * pxu, oy = sizePx / 2 + ((b.y0 + b.y1) / 2) * pxu;
   g.drawImage(sp.c, ox - sp.ax, oy - sp.ay, sp.cw, sp.ch);
@@ -3867,7 +3869,7 @@ function buildRingIcons() {
   for (const d of RAMEN) {
     const lit = document.createElement('canvas'); drawPortrait(lit, d, 'happy', ICON, false);
     const dim = document.createElement('canvas'); dim.width = lit.width; dim.height = lit.height;
-    const g = dim.getContext('2d'); g.globalAlpha = 0.5; g.drawImage(lit, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-atop';
+    const g = paper(dim); g.globalAlpha = 0.5; g.drawImage(lit, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-atop';
     g.fillStyle = 'rgba(120,110,100,0.5)'; g.fillRect(0, 0, dim.width, dim.height);   // まだの具：うすく色をぬいて、なにが足りないか分かる程度に
     ringIcons[d.id] = { lit, dim };
   }
@@ -3877,7 +3879,7 @@ function drawNext() {
   const q = queue[0], size = 44; nextIcon = null;
   if (q) {
     const c = document.createElement('canvas'); c.width = size * DPR; c.height = size * DPR;
-    const g = c.getContext('2d'); g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const g = paper(c); g.setTransform(DPR, 0, 0, DPR, 0, 0);
     const parts = q.def.parts(q.scale), b = partsBounds(parts), pxu = Math.min(38 / (b.x1 - b.x0), 38 / (b.y1 - b.y0));
     const sp = itemSprite(q.def, q.scale, q.seed, pxu), ox = size / 2 - ((b.x0 + b.x1) / 2) * pxu, oy = size / 2 + ((b.y0 + b.y1) / 2) * pxu;
     g.drawImage(sp.c, ox - sp.ax, oy - sp.ay, sp.cw, sp.ch);
@@ -4029,7 +4031,7 @@ function buildScene() {
   sceneWall = null; sceneCity = null; const f = { shop: drawShopWall, kaiten: drawKaitenWall, yokocho: drawYokochoWall }[stage.bg];
   if (f) sceneWall = makeSprite(-4, 4, -1, stage.bg === 'yokocho' ? 14 : CEIL_Y, ppu, f, SOFT);
   if (stage.bg === 'yatai') sceneCity = makeSprite(-10, 10, -0.4, 5.2, ppu, drawCityStrip, SOFT);
-  if (!sceneVig) { const c = document.createElement('canvas'); c.width = 90; c.height = 180; const g = c.getContext('2d'); g.save(); g.scale(1, 2); g.fillStyle = rgrad(g, 45, 52, 18, 72, [[0, 'rgba(22,8,2,0)'], [0.55, 'rgba(22,8,2,0.12)'], [1, 'rgba(22,8,2,0.62)']]); g.fillRect(0, 0, 90, 90); g.restore(); sceneVig = c; }
+  if (!sceneVig) { const c = document.createElement('canvas'); c.width = 90; c.height = 180; const g = paper(c); g.save(); g.scale(1, 2); g.fillStyle = rgrad(g, 45, 52, 18, 72, [[0, 'rgba(22,8,2,0)'], [0.55, 'rgba(22,8,2,0.12)'], [1, 'rgba(22,8,2,0.62)']]); g.fillRect(0, 0, 90, 90); g.restore(); sceneVig = c; }
   buildChef();
 }
 function drawTiled(sp, k) {   // 壁を横にくり返して敷く（画面座標）
@@ -4582,6 +4584,53 @@ function layout() {
   buildSprites(); if (queue.length) drawNext();
 }
 
+/* ========================= 絵の見張り ========================= */
+// 描いて取り置いた絵（具・どんぶり・大将・店の壁）は、端末の都合で中身だけ消えることがある。
+// ほかのアプリに移って戻ったとき、メモリが足りないとき、ブラウザの描画の係が落ちたとき、など。
+// 消えていないかを、かならず塗ってある1点を拾って確かめ、消えていたらその場で描き直す。
+const Guard = (() => {
+  const BLINK = /Chrome\/\d/.test(navigator.userAgent), S = 4, MAX = 24;
+  let timers = [], fixes = 0, last = -1e9, recent = 0;
+  // 具の絵の中で、かならず塗ってある場所（1つ目の部品の真ん中）
+  function itemSpot(def, scale, sp) {
+    const P = def.parts(scale), b = partsBounds(P), pad = 0.09, p = P[0]; let x = 0, y = 0;
+    if (p.type === 'circle') [x, y] = p.c; else { for (const [a, c] of p.pts) { x += a / p.pts.length; y += c / p.pts.length; } }
+    return [sp.c, (x - b.x0 + pad) / (b.x1 - b.x0 + pad * 2), (b.y1 + pad - y) / (b.y1 - b.y0 + pad * 2)];
+  }
+  function spots() {
+    const a = [], put = (sp, x, y) => { if (sp && sp.c) a.push([sp.c, x, y]); };
+    put(bowlFront, 0.5, 0.5); put(bowlBack, 0.5, 0.22); put(plateSprite, 0.5, 0.5); put(sceneWall, 0.5, 0.5);
+    if (chefSprite) { put(chefSprite.body, 0.5, 0.45); put(chefSprite.bare, 0.5, 0.45); put(chefSprite.head, 0.5, chefKind === 'yokocho' ? 0.68 : 0.57); }
+    if (steamImg) a.push([steamImg, 0.5, 0.5]); if (nextIcon) a.push([ringIcons[RAMEN[0].id].lit, 0.5, 0.5]);
+    if (held) a.push(itemSpot(held.def, held.scale, held.sprite));
+    for (let i = items.length - 1; i >= 0 && a.length < MAX; i--) a.push(itemSpot(items[i].def, items[i].scale, items[i].sprite));
+    return a;
+  }
+  function alphas() {   // いちばん最後は見本。見本も写らないときは、確かめる紙のほうがおかしい
+    const a = spots(), c = document.createElement('canvas'); c.width = c.height = 264;   // 小さすぎる紙は別のしくみで描かれて、見分けられない
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(a.length * S, 0, S, S);
+    a.forEach(([s, x, y], i) => { const w = Math.min(2, s.width), h = Math.min(2, s.height); g.drawImage(s, clamp(Math.round(s.width * x) - 1, 0, s.width - w), clamp(Math.round(s.height * y) - 1, 0, s.height - h), w, h, i * S, 0, S, S); });
+    const n = (a.length + 1) * S, d = g.getImageData(0, 0, n, 1).data, out = []; for (let i = 0; i <= a.length; i++) out.push(d[(i * S + 1) * 4 + 3]);
+    c.width = c.height = 0; return out;
+  }
+  const lost = () => { const v = alphas(), ok = v.pop(); return ok > 0 && v.some((q) => q < 8); };
+  function heal() {   // 取り置きの絵を、ぜんぶ描き直す
+    steamImg = makeSteamImg(); sceneVig = null; buildRingIcons(); drawTitleRow(); buildSprites(); if (queue.length) drawNext();
+    for (const [id, f] of [['duelPanel', buildDuel], ['dexPanel', buildDex], ['bowlPanel', buildBowls]]) if (!$(id).classList.contains('hidden')) f();
+  }
+  function check() {
+    if (document.hidden || !W) return false; let bad = false; try { bad = lost(); } catch (e) { return false; }
+    if (!bad) return false;
+    const t = Date.now(); recent = t - last < 12e3 ? recent + 1 : 1; last = t; if (recent > 6) return false;   // どうしても描けない端末で、くり返しつづけない
+    if (recent > 1 && BLINK) softDraw = true;   // すぐにまた消えた：消えない描き方（少しだけ遅い）に切りかえる
+    fixes++; heal(); Log.ev('err', { m: `絵が消えたので描き直した（${softDraw ? 'やわらか' : 'ふつう'}・${state}）`, l: fixes }); setTimeout(check, 1500); return true;   // 直ったかどうかも、もう一度確かめる
+  }
+  function soon() { for (const t of timers) clearTimeout(t); timers = [150, 700, 1800, 4000, 8000].map((ms) => setTimeout(check, ms)); }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) soon(); });
+  window.addEventListener('pageshow', soon); window.addEventListener('focus', soon); cv.addEventListener('contextrestored', soon);
+  setInterval(() => { if (state === 'aim' || state === 'title' || state === 'result') check(); }, 20000);   // 遊んでいる途中で消えたとき
+  return { soon, check, alphas, heal, get info() { return { fixes, soft: softDraw }; } };
+})();
 /* ========================= 入力 ========================= */
 function setHeldX(px) { heldX = Math.max(-X_LIMIT, Math.min(X_LIMIT, camX + (px - W / 2) / (ppu * zoom))); }
 let welcomed = false;
@@ -4656,13 +4705,13 @@ window.addEventListener('resize', () => { titleBox = null; layout(); });
 bowlSkin = BOWLS.find((b) => b.id === store.get('bowl', 'raimon') && bowlUnlocked(b)) || BOWLS[0];
 steamImg = makeSteamImg(); buildRingIcons(); drawTitleRow(); layout();
 { const t = titleCam(); zoom = t.zoom; camBottom = t.bottom; }
-attract(); refreshTitle(); titleTalk(); Ads.init();
+attract(); refreshTitle(); titleTalk(); Ads.init(); Guard.soon();
 if (WEB) window.addEventListener('load', () => setTimeout(() => { for (const f of ['voice.bin', 'bgm_honten.mp3']) audioFile(f).catch(() => {}); }, 600));   // はじめの画面が出てから、音を先に読んでおく
 window.__yasai = {
   peek() { return [held && held.def.id].concat(queue.map((q) => q.def.id)); }, get state() { return state; }, get runBest() { return runBest; },
   get items() { return items.length; }, DEFS, ODAI, STAGES, startGame, dropAt(x) { heldX = x; dropHeld(); }, rotateHeld, store,
   musicReady() { return !!Sound.ac; }, music() { return Music.info; },
-  Ads, get ads() { return Ads.info; }, Settings, DAILY_RULES, dailyRule(d) { return dailyRule(d || jstDate()).id; }, forceDaily(id) { dailyForce = id; refreshTitle(); },
+  Ads, get ads() { return Ads.info; }, Guard, get guard() { return Guard.info; }, Settings, DAILY_RULES, dailyRule(d) { return dailyRule(d || jstDate()).id; }, forceDaily(id) { dailyForce = id; refreshTitle(); },
   get stageInfo() { const s = stage; return { id: s.id, daily: s.daily && s.daily.id, wind: !!s.wind, windMul: s.windMul, gravity: s.gravity, fricMul: s.fricMul, scaleMul: s.scaleMul, guestRate: s.guestRate, bigRate: s.bigRate, kinRate: s.kinRate, extra: s.extra }; },
   queueScales() { return queue.map((q) => q.scale); },
   get stage() { return stage.id; }, get wind() { return { phase: wind.phase, str: wind.str, dir: wind.dir }; }, get tutStep() { return tutStep; },
