@@ -1,0 +1,1 @@
+{"name": "ぜんのせ！（お試し版）", "short_name": "ぜんのせ！", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#1d100a", "theme_color": "#1d100a", "icons": [{"src": "../icon.png", "sizes": "256x256", "type": "image/png"}]}
