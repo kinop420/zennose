@@ -226,6 +226,7 @@ body.bright #hint { color:var(--brown); text-shadow:0 1px 3px rgba(255,255,255,.
   box-shadow:inset 0 -4px 0 rgba(0,0,0,.25); }
 .stage .t { font-weight:900; font-size:18px; } .stage .s { font-size:12px; font-weight:900; color:#c62828; margin-top:1px; }
 .stage .d { font-size:12px; font-weight:700; opacity:.78; margin-top:3px; line-height:1.45; } .stage .b { font-size:11.5px; font-weight:800; opacity:.6; margin-top:3px; }
+.stage.day { background:#ffe9a6; box-shadow:0 2px 0 #d9a53a; margin-bottom:12px; } .stage .t i { display:inline-block; margin-left:7px; padding:2px 8px 1px; border-radius:999px; background:#c62828; color:#fff; font-size:10.5px; font-style:normal; font-weight:900; vertical-align:2px; } .stage.day .b { opacity:.8; }
 .stage.lock { opacity:.62; } .stage.lock .ic { filter:grayscale(1); }
 .odai .tag { display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; background:var(--brown); color:var(--cream); font-size:10.5px; font-weight:900; vertical-align:2px; }
 .odai.lock { opacity:.55; }
@@ -310,9 +311,8 @@ body.cut #hud, body.cut .round, body.cut #hint, body.cut .windi { opacity:0; poi
 /* 大将と勝負 */
 /* タイトルの大きいボタン2つ（フリーモード・大将と勝負）と、その下の2つ */
 .menu .btn { white-space:nowrap; letter-spacing:-.02em; } .menu .btn small { letter-spacing:0; overflow:hidden; text-overflow:ellipsis; }
-.row2.main .btn { font-size:23px; padding:18px 4px 15px; } .row2.main .btn small { font-size:12px; opacity:.88; margin-top:4px; } .row2.sub .btn { font-size:17px; padding:11px 4px 9px; }
+.row2.main .btn { font-size:23px; padding:18px 4px 15px; } .row2.main .btn small { font-size:12px; opacity:.88; margin-top:4px; } .row2.sub .btn { font-size:17px; padding:11px 4px 9px; } .row2.sub .btn small { display:inline; margin-left:10px; font-size:13px; }
 .btn.free { background:#ffb02e; box-shadow:0 6px 0 #b46f12, 0 10px 18px rgba(0,0,0,.45); } .btn.free:active { box-shadow:0 1px 0 #b46f12, 0 4px 10px rgba(0,0,0,.45); }
-.btn.fresh { background:#ffe27a; box-shadow:0 6px 0 #c4962a, 0 10px 18px rgba(0,0,0,.45); }
 .turntag { position:fixed; left:84px; right:108px; bottom:calc(env(safe-area-inset-bottom) + 30px); z-index:6; pointer-events:none; text-align:center; max-width:340px; margin:0 auto; padding:9px 6px 8px; border-radius:14px; font-size:18px; font-weight:900; line-height:1.2;
   color:#fff; background:var(--red); box-shadow:0 4px 0 #8e1e14, 0 7px 14px rgba(0,0,0,.4); animation:turnin .3s cubic-bezier(.2,1.6,.4,1); }
 .turntag.chef { background:#241510; color:#ffe9a8; box-shadow:0 4px 0 #0d0604, 0 7px 14px rgba(0,0,0,.4); }
@@ -329,11 +329,11 @@ body.cut .turntag { opacity:0; }
 /* みんなで勝負（1台で2〜4人） */
 .row3 { display:flex; gap:8px; } .row3 .btn { position:relative; flex:1; min-width:0; padding:15px 2px 12px; font-size:21px; line-height:1.18; letter-spacing:-.03em; border-radius:20px; } .row3 .btn b { display:block; font-weight:900; } .row3 .btn small { font-size:11.5px; opacity:.92; margin-top:5px; letter-spacing:-.02em; }
 .btn.party { background:#2f7fe0; color:#fff; box-shadow:0 6px 0 #184a8c, 0 10px 18px rgba(0,0,0,.45); } .btn.party:active { box-shadow:0 1px 0 #184a8c, 0 4px 10px rgba(0,0,0,.45); }
-.first { display:none; position:absolute; left:50%; top:-17px; width:max-content; margin-left:-46px; padding:5px 11px 4px; border-radius:999px; background:#fff; color:#c62828; font-size:13px; font-style:normal; font-weight:900; letter-spacing:0; box-shadow:0 3px 8px rgba(0,0,0,.4); animation:bob 1s ease-in-out infinite; }
+.first { display:none; position:absolute; left:0; right:0; top:-17px; width:max-content; margin:0 auto; padding:5px 11px 4px; border-radius:999px; background:#fff; color:#c62828; font-size:13px; font-style:normal; font-weight:900; letter-spacing:0; box-shadow:0 3px 8px rgba(0,0,0,.4); animation:bob 1s ease-in-out infinite; }
 .first:after { content:""; position:absolute; left:50%; bottom:-7px; margin-left:-7px; border-left:7px solid transparent; border-right:7px solid transparent; border-top:8px solid #fff; }
 .gear { display:none; position:absolute; right:14px; top:calc(env(safe-area-inset-top) + 14px); width:46px; height:46px; padding:0; border-radius:50%; border:1px solid rgba(255,244,220,.35); background:rgba(0,0,0,.42); font-size:22px; line-height:1; }
 /* はじめての人には、遊び方3つだけを大きく見せる */
-body.newbie .first { display:block; } body.newbie .gear { display:block; } body.newbie #title .sub, body.newbie #title .icons, body.newbie .trow { display:none; }
+body.newbie .first, body.today .first { display:block; } body.today .menu .main { margin-top:23px; } body.today .first { top:-22px; } body.newbie .gear { display:block; } body.newbie #title .sub, body.newbie #title .icons, body.newbie .trow { display:none; }
 body.newbie .row3 { gap:9px; margin:30px 0 26px; } body.newbie .row3 .btn { padding:27px 2px 23px; font-size:min(6.1vw, 26px); } body.newbie .row3 .btn small { font-size:min(3.05vw, 13px); margin-top:8px; }
 .s0 { --sc:#d93a2b; --sd:#8e1e14; } .s1 { --sc:#1f6fd6; --sd:#123f80; } .s2 { --sc:#1c8f4c; --sd:#0f5a30; } .s3 { --sc:#f0b41c; --sd:#94690a; }
 .turntag.seat { background:var(--sc); color:#fff; box-shadow:0 4px 0 var(--sd), 0 7px 14px rgba(0,0,0,.4); font-size:min(5.6vw, 21px); white-space:nowrap; } .turntag.seat.hurry { font-size:min(4.9vw, 20px); } .turntag.seat.s3 { color:#3b2314; } .turntag.seat.hurry { outline:4px solid #ffd54a; }
@@ -403,12 +403,11 @@ body.cut .ask, body.cut .pframe { opacity:0; }
   <canvas id="titleRow" class="trow"></canvas>
   <div class="menu">
     <div class="row3 main">
-      <button id="btnFree" class="btn free"><em class="first">まずはこれ！</em><b>フリー<br>モード</b><small id="freeInfo"></small></button>
+      <button id="btnFree" class="btn free"><em class="first" id="freeTag">まずはこれ！</em><b>フリー<br>モード</b><small id="freeInfo"></small></button>
       <button id="btnDuel" class="btn primary"><b>大将と<br>勝負</b><small id="duelInfo"></small></button>
       <button id="btnParty" class="btn party"><b>みんなで<br>勝負</b><small id="partyInfo">1台で2〜4人</small></button>
     </div>
     <div class="row2 sub">
-      <button id="btnDaily" class="btn">きょうの一杯<small id="dailyInfo"></small></button>
       <button id="btnOdai" class="btn">お品書き<small id="odaiInfo"></small></button>
     </div>
     <div class="icons">
@@ -596,7 +595,7 @@ const WEB = window.ZEN_WEB || null;   // お試しWeb版だけに入っている
 
 /* ========================= 設定 ========================= */
 const GAME_TITLE = 'ぜんのせ！';
-const VERSION = 'v0.11.4';
+const VERSION = 'v0.12';
 const SITE_URL = 'https://kinop420.github.io/zennose/';
 const UNIT_CM = 8;                        // 1ワールド単位 = 8cm（具を大きくしたぶん、同じ盛りでも数字が変わらないように合わせた）
 const SOUP_Y = 1.0, RIM_Y = 1.5;
@@ -1505,7 +1504,7 @@ const bgmRaw = (id) => (WEB ? audioFile(`bgm_${id}.mp3`).then((b) => b.slice(0))
 const Sound = (() => {
   let ac = null, master = null, musicBus = null, voiceBus = null, noiseBuf = null;
   function init() {
-    if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
+    if (ac) { if (ac.state !== 'running' && ac.state !== 'closed') ac.resume(); return; }   // iPhoneは、広告や電話のあと 'interrupted' になることがある
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     try {
       ac = new AC(); master = ac.createGain();
@@ -1707,20 +1706,21 @@ const Voice = (() => {
     const s = ac.createBufferSource(); s.buffer = buf; if (CHEF[chefKind] && CHEF[chefKind].oni) s.playbackRate.value = 0.88; s.connect(meter); cur = s; curPri = pri; lastT = performance.now(); if (!cut) Music.duck(0.6);
     s.onended = () => { if (cur === s) { cur = null; if (!cut) Music.duck(1); } }; s.start();
   }
-  function play(key, fallback, pri) {
+  function play(key, fallback, pri, late) {   // late：読みこみが間に合わないとき、何ミリ秒まで待って出すか
     if (!Settings.voice) return; pri = pri === undefined ? 2 : pri;
     if (Sound.ac && VOICE_B64[key]) {
       if (pri === 0 && performance.now() - lastT < 6000) return;   // ひとりごとは、しゃべりすぎない（吹き出しだけ出す）
-      const t0 = performance.now(); get(key, (b) => { if (performance.now() - t0 < 350) start(b, pri); }); return;
+      const t0 = performance.now(); get(key, (b) => { if (performance.now() - t0 < (late || 350)) start(b, pri); }); return;
     }
     if (fallback && !HAS_VOICE) tts(fallback);
   }
   // 吹き出しのせりふを、そのまま声にする。声のファイル名は、せりふの文字から決まる（tools/voice_list.mjs で一覧が出る）
   const keyOf = (text) => 'l' + hashStr(text).toString(36);
-  function line(text, pri) { play(keyOf(text), text, pri); }
+  function line(text, pri, late) { play(keyOf(text), text, pri, late); }
+  function ready(text) { get(keyOf(text), () => {}); }   // もうすぐ言うせりふを、先に読みこんでおく
   // いまの声の大きさ（0〜1）。大将の口の動きに使う。声が出ていないときは -1
   function level() { if (!cur || !meter) return -1; meter.getByteTimeDomainData(wave); let q = 0; for (let i = 0; i < 512; i += 2) { const v = (wave[i] - 128) / 128; q += v * v; } return Math.min(1, Math.sqrt(q / 256) * 3.6); }
-  return { load, play, line, keyOf, level };
+  return { load, play, line, ready, keyOf, level };
 })();
 const HAS_VOICE = Object.keys(VOICE_B64).length > 0;
 function haptic(kind) {
@@ -1737,42 +1737,56 @@ function haptic(kind) {
 // 売り方：無料で配って、遊び終わったあとに時々だけ全画面広告。240円の購入で広告が消える。
 // アプリ版（Expo）では、ネイティブ側が AdMob とアプリ内課金を担当し、ここはその窓口になる。
 // ブラウザで動かしているときは、広告が出る場所とタイミングが分かるように「テスト表示」を出す。
-//   ゲーム → ネイティブ：{type:'ready'} / {type:'ad.show', kind:'interstitial', id} / {type:'iap.buy', sku} / {type:'iap.restore'} / {type:'open', url}
-//   ネイティブ → ゲーム：window.__fromNative({type:'ad.closed', id}) / {type:'iap.owned', skus:[...]} / {type:'iap.result', sku, ok} / {type:'iap.price', sku, price}
-//                       / {type:'iap.restored', found} / {type:'app.state', state:'active'|'background'}
+//   ゲーム → ネイティブ：{type:'ready', noAds} / {type:'ad.prep', id} / {type:'ad.show', kind:'interstitial', id} / {type:'iap.buy', sku} / {type:'iap.restore'} / {type:'open', url}
+//                       / {type:'ad.resume'}（テスト版だけ）
+//   ネイティブ → ゲーム：window.__fromNative({type:'ad.opened', id}) / {type:'ad.closed', id, shown} / {type:'iap.owned', skus:[...]} / {type:'iap.result', sku, ok} / {type:'iap.price', sku, price}
+//                       / {type:'iap.restored', found} / {type:'app.state', state:'active'|'background'} / {type:'ad.info', state, error, att, ver}（テスト版だけ）
 const AD_SKU = 'remove_ads';
-const AD_RULE = { every: 3, gapSec: 150, grace: 5 };   // 3回遊ぶごとに1回・前の広告から2分半以上あける・はじめて遊ぶ人には最初の5回は出さない
+const AD_RULE = { every: 3, ask: 2 };   // 3回遊ぶごとに1回（はじめての人も、3回目のあとから）。その前の2回目のあとに、追跡の許可の確認と読み込みをすませておく
 const Ads = (() => {
   const native = () => !!(window.ReactNativeWebView && window.ReactNativeWebView.postMessage);
-  let price = '240円', waiting = null, seq = 0, timer = 0;
+  let price = '240円', waiting = null, seq = 0, timer = 0, prepped = false, info = null;   // info：テスト版のときだけ届く、広告の状態
   function send(m) { try { window.ReactNativeWebView.postMessage(JSON.stringify(m)); } catch (e) { /* ネイティブなし */ } }
-  const removed = () => !!WEB || !!store.get('noAds', false);   // お試しWeb版には広告を出さない
+  const forced = () => !!info && !!store.get('adForce', false);   // テスト版だけ：買ったあとでも、広告ありに戻して試せる
+  const removed = () => !!WEB || (!!store.get('noAds', false) && !forced());   // お試しWeb版には広告を出さない
+  const due = () => !removed() && store.get('adSince', 0) >= AD_RULE.every;
   // 1回遊び終わるごとに呼ぶ
   function countGame() { store.set('adPlays', store.get('adPlays', 0) + 1); store.set('adSince', store.get('adSince', 0) + 1); }
-  function due() {
-    if (removed() || store.get('adPlays', 0) < AD_RULE.grace || store.get('adSince', 0) < AD_RULE.every) return false;
-    return Date.now() - store.get('adLast', 0) >= AD_RULE.gapSec * 1000;
+  // 広告が画面に出たときだけ、数え直す（読み込めていなくて出なかったら、次の一杯のあとにもう一度）
+  function mark() { store.set('adLast', Date.now()); store.set('adSince', 0); store.set('adSeen', store.get('adSeen', 0) + 1); }
+  function hush(on) {
+    try { const ac = Sound.ac; if (!ac) return; const p = on ? ac.suspend() : ac.state !== 'running' && ac.state !== 'closed' ? ac.resume() : null; if (p && p.catch) p.catch(() => {}); } catch (e) { /* 音なし */ }
   }
-  function finish() {
-    if (!waiting) return; const cb = waiting; waiting = null; clearTimeout(timer);
-    $('adBox').classList.add('hidden');
-    try { if (Sound.ac && Sound.ac.state === 'suspended') Sound.ac.resume(); } catch (e) { /* 音なし */ }
-    refreshUI(); cb();
+  // アプリ側にたのんで、返事（ad.closed）が来たら続ける。返事がなくても固まらない
+  function call(type, ms, cb) { waiting = { id: ++seq, cb, seen: false }; timer = setTimeout(() => done(false), ms); send({ type, kind: 'interstitial', id: seq }); }
+  function done(shown) {
+    if (!waiting) return; const w = waiting; waiting = null; clearTimeout(timer);
+    if (shown && !w.seen) mark();
+    w.cb(!!shown || w.seen);
+  }
+  function opened(id) {   // 広告が画面に出た
+    hush(true);
+    mark(); if (!waiting || waiting.id !== id) { pauseGame(); return; }   // 遅れて出てきたときは、遊んでいる一杯を止めておく
+    waiting.seen = true; clearTimeout(timer); timer = setTimeout(() => done(true), 180000);
   }
   function show(cb) {
-    waiting = cb; store.set('adLast', Date.now()); store.set('adSince', 0); store.set('adSeen', store.get('adSeen', 0) + 1);
-    try { if (Sound.ac) Sound.ac.suspend(); } catch (e) { /* 音なし */ }
-    if (native()) { send({ type: 'ad.show', kind: 'interstitial', id: ++seq }); timer = setTimeout(finish, 90000); return; }   // 返事がなくても固まらない
+    const end = (shown) => { $('adBox').classList.add('hidden'); hush(false); refreshUI(); cb(shown); };
+    if (native()) { call('ad.show', 8000, end); return; }
     // ブラウザ：テスト表示（3秒たつと閉じられる）
+    hush(true); waiting = { id: ++seq, cb: end, seen: false };
     const box = $('adBox'), btn = $('btnAdClose'); let left = 3;
     box.classList.remove('hidden'); btn.disabled = true; btn.textContent = left;
     const tick = () => { left--; if (!waiting) return; if (left > 0) { btn.textContent = left; timer = setTimeout(tick, 1000); } else { btn.disabled = false; btn.textContent = '✕'; } };
     timer = setTimeout(tick, 1000);
   }
   // 結果画面から次へ進むときに呼ぶ。広告の番なら広告のあとで、そうでなければすぐ next を実行
-  function maybe(next) { if (waiting) return; if (due()) show(next); else next(); }
+  function maybe(next) {
+    if (waiting) return;
+    if (native() && !prepped && !removed() && store.get('adPlays', 0) >= AD_RULE.ask) { prepped = true; call('ad.prep', 90000, () => maybe(next)); return; }
+    if (due()) show(() => next()); else next();
+  }
   function setOwned(v) {
-    const was = removed(); store.set('noAds', !!v); refreshUI();
+    const was = removed(); store.set('noAds', !!v); store.set('adForce', false); refreshUI();
     if (v && !was) { toast('広告を消しました。ありがとうございます！'); haptic('medium'); }
   }
   function buy() {
@@ -1784,6 +1798,20 @@ const Ads = (() => {
     if (native()) { send({ type: 'iap.restore' }); toast('購入を確認しています…'); return; }
     toast(removed() ? '（テスト）購入ずみです' : '（テスト）復元できる購入はありません');
   }
+  // ---- テスト版（TestFlightで確かめる版）だけの道具。お店に出す版には ad.info が届かないので、設定画面にも出ない
+  function testText() {
+    const left = Math.max(0, AD_RULE.every - store.get('adSince', 0)), i = info || {};
+    const st = { wait: '2回遊んだあとに用意します', loading: '読み込み中', ready: '読み込みずみ', error: `読み込めません（${i.error || '理由は不明'}）`, off: '止めています（購入ずみ）' };
+    const at = { granted: '許可', denied: '許可しない', undetermined: 'まだ聞いていない' };
+    return `次の広告：${removed() ? '購入ずみなので出ません' : left ? `あと${left}回遊ぶと出ます` : '次の一杯の前に出ます'}\n広告の用意：${st[i.state] || i.state}\n追跡の許可：${at[i.att] || '分かりません'}\n開いた時の音：${!soundAt ? 'まだ出せていません' : tapAt && tapAt < soundAt ? 'さわってから出ました' : `さわる前に、${((soundAt - openAt) / 1000).toFixed(1)}秒で出ました`}\nこの版：${i.ver || '？'}`;
+  }
+  function testShow() {
+    if (waiting || removed()) return;
+    const go = () => { if (!waiting) show((shown) => { if (!shown) toast('まだ出せません。「広告の用意」の行を見てください'); }); };
+    if (prepped) { go(); return; }
+    prepped = true; call('ad.prep', 90000, () => { toast('広告を用意しています…'); setTimeout(go, 3000); });
+  }
+  function testUndo() { store.set('adForce', true); send({ type: 'ad.resume' }); refreshUI(); toast('広告ありに戻しました'); }
   // 購入状態が変わったら、結果画面のリンクと設定画面を更新
   function refreshUI() {
     const b = $('btnNoAds');
@@ -1793,25 +1821,28 @@ const Ads = (() => {
   window.__fromNative = (m) => {
     try { if (typeof m === 'string') m = JSON.parse(m); } catch (e) { return; }
     if (!m || !m.type) return;
-    if (m.type === 'ad.closed') finish();
-    else if (m.type === 'iap.owned') setOwned((m.skus || []).includes(AD_SKU));
+    if (m.type === 'ad.opened') opened(m.id);
+    else if (m.type === 'ad.closed') { if (waiting && waiting.id === m.id) done(m.shown); else hush(false); }
+    else if (m.type === 'ad.info') { const first = !info; info = m; if (first && forced()) send({ type: 'ad.resume' }); refreshUI(); }
+    else if (m.type === 'iap.owned') { if (forced()) send({ type: 'ad.resume' }); else setOwned((m.skus || []).includes(AD_SKU)); }
     else if (m.type === 'iap.result' && m.sku === AD_SKU) { if (m.ok) setOwned(true); else if (m.error) toast('購入できませんでした'); }
     else if (m.type === 'iap.price' && m.sku === AD_SKU && m.price) { price = String(m.price); refreshUI(); }
-    else if (m.type === 'iap.restored') toast(m.found ? '購入を復元しました' : '復元できる購入はありませんでした');
+    else if (m.type === 'iap.restored') { if (m.found) setOwned(true); toast(m.found ? '購入を復元しました' : '復元できる購入はありませんでした'); }
     else if (m.type === 'app.state') appState(m.state);
   };
   // アプリがホーム画面や電話で裏に回ったら止め、戻ったら音を戻す（広告の最中は広告が閉じてから）
   function appState(s) {
     try {
       if (s === 'background') { if (typeof pauseGame === 'function') pauseGame(); if (Sound.ac && Sound.ac.state === 'running') Sound.ac.suspend(); }
-      else if (s === 'active' && !waiting && Sound.ac && Sound.ac.state !== 'running' && Sound.ac.state !== 'closed') Sound.ac.resume();
+      if (s === 'active') dayCheck();
+      if (s === 'active' && !waiting && Sound.ac && Sound.ac.state !== 'running' && Sound.ac.state !== 'closed') Sound.ac.resume();
     } catch (e) { /* 音なし */ }
   }
-  function init() { if (native()) send({ type: 'ready' }); refreshUI(); }
+  function init() { if (native()) send({ type: 'ready', noAds: !!store.get('noAds', false) }); refreshUI(); }
   function open(url) { if (native()) send({ type: 'open', url }); else window.open(url, '_blank', 'noopener'); }   // サイトのページを、アプリの外（ブラウザ）で開く
   return {
-    init, open, countGame, maybe, buy, restore, finish, setOwned, refreshUI,
-    get removed() { return removed(); }, get price() { return price; }, get native() { return native(); },
+    init, open, countGame, maybe, buy, restore, setOwned, refreshUI, testText, testShow, testUndo, finish: () => done(true),
+    get removed() { return removed(); }, get price() { return price; }, get native() { return native(); }, get test() { return !!info; },
     get info() { return { plays: store.get('adPlays', 0), since: store.get('adSince', 0), last: store.get('adLast', 0), seen: store.get('adSeen', 0), removed: removed(), due: due(), showing: !!waiting }; },
   };
 })();
@@ -3077,7 +3108,7 @@ function goTitle() {
   for (const id of ['hud', 'btnRot', 'btnPause', 'hint', 'turnTag', 'pframe', 'btnAsk', 'tutAsk', 'result', 'pause', 'shareBox', 'wind', 'tutFinger', 'tutRot', 'tutRing', 'tutSub', 'tutMugyu']) $(id).classList.add('hidden');
   $('title').classList.remove('hidden'); document.body.classList.remove('bright'); refreshTitle(); attract(); resetChef(); titleTalk(); Music.select('honten'); Music.setRate(1); Music.play('title');
 }
-function titleTalk() { chef.line = titleLine(); chef.lineT = now + 0.5; chefFace('smile', 2.6, 0); const t = chef.line; setTimeout(() => { if (state === 'title' && chef.line === t) Voice.line(t, 1); }, 500); }
+function titleTalk() { chef.line = titleLine(); chef.lineT = now + 0.5; chefFace('smile', 2.6, 0); const t = chef.line; Voice.ready(t); setTimeout(() => { if (state === 'title' && chef.line === t) Voice.line(t, 1, 1200); }, 500); }
 function attract() {
   buildWorld(STAGES.honten); buildSprites();
   // タイトルの後ろに見える盛り：下から順に、少しすき間をあけて置く
@@ -3092,14 +3123,18 @@ function attract() {
   }
 }
 const newbie = () => !store.get('adPlays', 0);   // まだ1回も遊び終わっていない人
+let titleDay = '';
+// 開いたまま日付が変わっていたら、日替わりの表示を新しくする
+function dayCheck() { if (state !== 'title' || titleDay === jstDate()) return; refreshTitle(); if (!$('stagePanel').classList.contains('hidden')) buildStages(); }
 function refreshTitle() {
   document.body.classList.toggle('newbie', newbie());
   titleBox = null;   // トロフィーの表示で、丼を置く場所の高さが変わる
   const d = store.get('best:daily:' + jstDate(), 0), dex = store.get('dex', {}), oc = store.get('odaiClear', {});
   const best = Math.max(0, ...STAGE_ORDER.map((k) => store.get('best:' + (k === 'honten' ? 'free' : 'free:' + k), 0)));
-  const rule = dailyRule(jstDate());
-  $('dailyInfo').textContent = d > 0 ? `${rule.icon} ベスト ${d.toFixed(1)}` : `${rule.icon} ${rule.name}`; $('btnDaily').classList.toggle('fresh', !(d > 0));
-  $('freeInfo').textContent = best > 0 ? `最高 ${best.toFixed(1)}cm` : 'どこまで積める？';
+  // フリーモードのボタンに、きょうの日替わりをまだ遊んでいなければ目印を出す
+  const rule = dailyRule(jstDate()), today = !newbie() && !(d > 0); titleDay = jstDate();
+  document.body.classList.toggle('today', today); $('freeTag').textContent = today ? 'きょうの一杯' : 'まずはこれ！';
+  $('freeInfo').textContent = today ? (rule.name.length > 7 ? rule.name : `${rule.icon} ${rule.name}`) : best > 0 ? `最高 ${best.toFixed(1)}cm` : 'どこまで積める？';
   $('odaiInfo').textContent = `お題 ${Object.keys(oc).length}/${ODAI.length}`;
   const dw = DUEL_ORDER.reduce((q, l) => q + duelRec(l)[0], 0), dl = DUEL_ORDER.reduce((q, l) => q + duelRec(l)[1], 0); $('duelInfo').textContent = dw + dl ? `通算 ${dw}勝${dl}敗` : 'こぼしたら負け';
   $('dexInfo').textContent = `${DEX_ORDER.filter((k) => dex[k]).length}/${DEX_ORDER.length}`;
@@ -3445,17 +3480,24 @@ function buildParty() {
 /* ========================= パネル（お店えらび・お品書き・図鑑・どんぶり・設定） ========================= */
 function openPanel(id) { Sound.init(); Sound.click(); Log.ev('panel', { id }); $(id).classList.remove('hidden'); }
 function closePanel(id) { $(id).classList.add('hidden'); if (state === 'title' && id !== 'dexDetail' && id !== 'photoBox') refreshTitle(); }
+let viaList = false;   // フリーモードの一覧から始めたか（「もどる」で一覧に戻す）
 function buildStages() {
   const list = $('stageList'); list.textContent = '';
+  const add = (cls, icon, color, s, foot, go) => {
+    const b = document.createElement('button'); b.className = 'stage' + cls;
+    b.innerHTML = '<div class="ic"></div><div><div class="t"></div><div class="s"></div><div class="d"></div><div class="b"></div></div>';
+    const ic = b.querySelector('.ic'); ic.textContent = icon; ic.style.background = color;
+    b.querySelector('.t').textContent = s.name; b.querySelector('.s').textContent = s.sub; b.querySelector('.d').textContent = s.desc; b.querySelector('.b').textContent = foot;
+    b.addEventListener('click', () => { if (!go) { Sound.tick(); return; } Sound.click(); viaList = true; go(); });
+    list.appendChild(b); return b;
+  };
+  // いちばん上は、毎日ルールが変わる「きょうの一杯」
+  const day = jstDate(), rule = dailyRule(day), top = store.get('best:daily:' + day, 0), st = store.get('stampDay', {});
+  const e = document.createElement('i'); e.textContent = '毎日かわる';
+  add(' day', rule.icon, '#e0a21b', { name: 'きょうの一杯', sub: rule.name, desc: rule.desc }, (top > 0 ? `きょうのベスト ${top.toFixed(1)}cm` : 'きょうの記録なし') + (st.d === day && st.daily ? '' : '　はじめの1回でハンコ1こ'), () => startGame('daily')).querySelector('.t').appendChild(e);
   for (const k of STAGE_ORDER) {
     const s = STAGES[k], ok = stageUnlocked(s), best = store.get('best:' + (k === 'honten' ? 'free' : 'free:' + k), 0);
-    const b = document.createElement('button'); b.className = 'stage' + (ok ? '' : ' lock');
-    b.innerHTML = '<div class="ic"></div><div><div class="t"></div><div class="s"></div><div class="d"></div><div class="b"></div></div>';
-    const ic = b.querySelector('.ic'); ic.textContent = ok ? s.icon : '🔒'; ic.style.background = s.color;
-    b.querySelector('.t').textContent = s.name; b.querySelector('.s').textContent = s.sub; b.querySelector('.d').textContent = s.desc;
-    b.querySelector('.b').textContent = ok ? (best > 0 ? `自己ベスト ${best.toFixed(1)}cm` : 'まだ記録なし') : `解放条件：${s.need.text}`;
-    b.addEventListener('click', () => { if (!ok) { Sound.tick(); return; } Sound.click(); startGame('free', null, k); });
-    list.appendChild(b);
+    add(ok ? '' : ' lock', ok ? s.icon : '🔒', s.color, s, ok ? (best > 0 ? `自己ベスト ${best.toFixed(1)}cm` : 'まだ記録なし') : `解放条件：${s.need.text}`, ok && (() => startGame('free', null, k)));
   }
 }
 function buildDuel() {
@@ -3554,6 +3596,12 @@ function buildSettings() {
     buy.addEventListener('click', () => { Sound.click(); Ads.buy(); }); list.appendChild(buy);
   }
   if (!WEB) { const rs = document.createElement('button'); rs.className = 'linkbtn'; rs.textContent = '購入を復元'; rs.addEventListener('click', () => { Sound.click(); Ads.restore(); }); list.appendChild(rs); }
+  if (Ads.test) {   // TestFlightで確かめる版だけ。お店に出す版には出ない
+    sec('テスト用（お店の版には出ません）');
+    const n = document.createElement('div'); n.className = 'pnote'; n.id = 'adState'; n.style.whiteSpace = 'pre-line'; n.textContent = Ads.testText(); list.appendChild(n);
+    const b = document.createElement('button'); b.className = 'btn'; b.style.fontSize = '16px'; b.textContent = Ads.removed ? '広告ありに戻す' : 'テスト広告をすぐ見る';
+    b.addEventListener('click', () => { Sound.click(); if (Ads.removed) Ads.testUndo(); else Ads.testShow(); }); list.appendChild(b);
+  }
   sec('そのほか');
   const r = document.createElement('div'); r.className = 'set'; const sp = document.createElement('span'); sp.textContent = '振動'; r.appendChild(sp);
   const sw = document.createElement('button'); sw.className = 'sw' + (Settings.haptics ? ' on' : ''); sw.setAttribute('aria-label', '振動');
@@ -3662,7 +3710,7 @@ function buildCard() {
   s.querySelector('span').textContent = `${full + 1}枚目・${on}/${STAMP_MAX}`;
   for (let q = 0; q < STAMP_MAX; q++) { const e = document.createElement('i'); e.className = q < on ? 'on' : ''; e.textContent = q < on ? '全' : q === STAMP_MAX - 1 && !full ? '🐱' : q + 1; if (q < on) e.style.transform = `rotate(${((q * 37) % 30) - 15}deg)`; s.querySelector('.stamps').appendChild(e); }
   const did = day.d === t ? day : {};
-  s.querySelector('.jn2').innerHTML = `${did.daily ? '✓' : '・'} その日はじめての「きょうの一杯」で1こ<br>${did.zenbu ? '✓' : '・'} その日はじめての「全部のせ」で1こ<br>${full ? '「招き猫どんぶり」をもらいました' : '10こたまると「招き猫どんぶり」がもらえます'}`;
+  s.querySelector('.jn2').innerHTML = `${did.daily ? '✓' : '・'} その日はじめての「きょうの一杯」（フリーモード）で1こ<br>${did.zenbu ? '✓' : '・'} その日はじめての「全部のせ」で1こ<br>${full ? '「招き猫どんぶり」をもらいました' : '10こたまると「招き猫どんぶり」がもらえます'}`;
   add('jh', '歴代の一杯');
   if (!al.length) add('pnote', '10cm以上盛ると、いちばん高かった瞬間の写真がここにのこります（6枚まで）');
   else {
@@ -4633,8 +4681,17 @@ const Guard = (() => {
 })();
 /* ========================= 入力 ========================= */
 function setHeldX(px) { heldX = Math.max(-X_LIMIT, Math.min(X_LIMIT, camX + (px - W / 2) / (ppu * zoom))); }
-let welcomed = false;
+let welcomed = false, openAt = 0, soundAt = 0, tapAt = 0;   // 開いた時刻・音が出るようになった時刻・はじめてさわった時刻
+// アプリ版は、開いたときから鳴らす（ブラウザは、画面にさわるまで音を出せない決まりなので、最初のタップから）
+function openSound() {
+  openAt = performance.now(); Sound.init(); const ac = Sound.ac; if (!ac) return;
+  const on = () => { if (ac.state === 'running' && !soundAt) { soundAt = performance.now(); welcomed = true; } };   // あいさつは、タイトルのせりふ（titleTalk）がする
+  ac.addEventListener('statechange', on); on(); Music.play('title');
+  // 開いた直後は、iPhoneがまだ音を出させてくれないことがあるので、鳴るまで少しのあいだ何度かたのむ
+  let n = 0; const go = () => { on(); if (soundAt || tapAt || n++ > 15) return; if (!document.hidden) { const p = ac.resume(); if (p && p.catch) p.catch(() => {}); } setTimeout(go, 400); }; go();
+}
 document.addEventListener('pointerdown', () => {
+  if (!tapAt) tapAt = performance.now();
   Sound.init();
   if (state === 'title') Music.play('title');
   if (!welcomed) { welcomed = true; setTimeout(() => Voice.play('irasshai'), 400); }
@@ -4668,8 +4725,7 @@ $('btnDuel').addEventListener('click', () => { buildDuel(); openPanel('duelPanel
 $('btnParty').addEventListener('click', () => { buildParty(); openPanel('partyPanel'); });
 $('btnSay').addEventListener('click', openSay); $('btnSaySend').addEventListener('click', sendSay);
 $('ver').addEventListener('click', () => { if (Log.on) { buildSettings(); openPanel('setPanel'); } });
-$('btnDaily').addEventListener('click', () => { Sound.click(); startGame('daily'); });
-$('btnFree').addEventListener('click', () => { if (newbie()) { Sound.click(); startGame('free', null, 'honten'); return; } buildStages(); openPanel('stagePanel'); });   // はじめての人は、お店をえらばずにすぐ始まる
+$('btnFree').addEventListener('click', () => { if (newbie()) { Sound.click(); viaList = false; startGame('free', null, 'honten'); return; } buildStages(); openPanel('stagePanel'); });   // はじめての人は、お店をえらばずにすぐ始まる
 $('btnGear').addEventListener('click', () => { buildSettings(); openPanel('setPanel'); });
 $('btnOdai').addEventListener('click', () => { buildOdai(); openPanel('odaiPanel'); });
 $('btnDex').addEventListener('click', () => { buildDex(); openPanel('dexPanel'); });
@@ -4683,7 +4739,7 @@ document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('cli
 $('btnRetry').addEventListener('click', () => { Sound.click(); Ads.maybe(() => { if (!duel) Voice.play('maido'); restartGame(); }); });
 $('btnShare').addEventListener('click', share);
 $('btnHome').addEventListener('click', () => {
-  Sound.click(); const wasParty = !!(duel && duel.party), wasDuel = !!duel, wasOdai = mode === 'odai', wasStage = mode === 'free' && stage.id !== 'honten';
+  Sound.click(); const wasParty = !!(duel && duel.party), wasDuel = !!duel, wasOdai = mode === 'odai', wasStage = viaList && (mode === 'daily' || mode === 'free');
   Ads.maybe(() => {
     goTitle();
     if (wasParty) { buildParty(); openPanel('partyPanel'); } else if (wasDuel) { buildDuel(); openPanel('duelPanel'); } else if (wasOdai) { buildOdai(); openPanel('odaiPanel'); } else if (wasStage) { buildStages(); openPanel('stagePanel'); }
@@ -4698,10 +4754,11 @@ $('btnCopy').addEventListener('click', () => {
   const manual = () => { const r = document.createRange(); r.selectNodeContents($('shareText')); const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); btn.textContent = '選択したのでコピーしてね'; };
   try { navigator.clipboard.writeText(text).then(done, manual); } catch (e) { manual(); }
 });
-document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); else dayCheck(); });
 window.addEventListener('resize', () => { titleBox = null; layout(); });
 
 /* ========================= 起動 ========================= */
+if (Ads.native) openSound();
 bowlSkin = BOWLS.find((b) => b.id === store.get('bowl', 'raimon') && bowlUnlocked(b)) || BOWLS[0];
 steamImg = makeSteamImg(); buildRingIcons(); drawTitleRow(); layout();
 { const t = titleCam(); zoom = t.zoom; camBottom = t.bottom; }
