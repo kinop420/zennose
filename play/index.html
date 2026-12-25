@@ -12,9 +12,9 @@
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ぜんのせ！">
 <meta property="og:title" content="ぜんのせ！ラーメン積みパズル（お試し版）"><meta property="og:description" content="ラーメンの具を、どこまで高く積める？ スマホ1台で2〜4人の対戦もできます。">
-<meta property="og:url" content="https://kinop420.github.io/zennose/play/"><meta property="og:image" content="https://kinop420.github.io/zennose/play/a/icon.jpg"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://zennose.higgsfield.app/"><meta property="og:image" content="https://zennose.higgsfield.app/a/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-title" content="ぜんのせ！"><link rel="apple-touch-icon" href="a/icon-180.png"><link rel="icon" type="image/png" href="a/icon-180.png"><link rel="manifest" href="app.webmanifest">
-<script>window.ZEN_WEB = {"log": "https://zennose.higgsfield.app/api/asobi", "url": "https://kinop420.github.io/zennose/play/"};</script>
+<script>window.ZEN_WEB = {"log": "https://zennose.higgsfield.app/api/asobi", "url": "https://zennose.higgsfield.app/"};</script>
 <style>
 :root { --red:#d93a2b; --cream:#fff4dc; --brown:#3b2314; --yellow:#ffd54a; --paper:#fff6e4;
   --mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif; }
@@ -596,7 +596,7 @@ const WEB = window.ZEN_WEB || null;   // お試しWeb版だけに入っている
 /* ========================= 設定 ========================= */
 const GAME_TITLE = 'ぜんのせ！';
 const VERSION = 'v0.12';
-const SITE_URL = 'https://kinop420.github.io/zennose/';
+const SITE_URL = '';
 const UNIT_CM = 8;                        // 1ワールド単位 = 8cm（具を大きくしたぶん、同じ盛りでも数字が変わらないように合わせた）
 const SOUP_Y = 1.0, RIM_Y = 1.5;
 const FLOOR_HALF = 1.55, INNER_HALF = 2.0, LIP_X = 2.06, OUTER_HALF = 2.13;
@@ -3610,7 +3610,7 @@ function buildSettings() {
   if (Log.on) {   // お試しWeb版：なにを記録しているかと、止めるスイッチ
     sec('お試し版の記録'); const lr = document.createElement('div'); lr.className = 'set'; lr.innerHTML = '<span>名前なしの記録を送る</span>'; const ls = document.createElement('button'); ls.className = 'sw' + (Log.off ? '' : ' on'); ls.setAttribute('aria-label', '名前なしの記録を送る');
     ls.addEventListener('click', () => { Log.setOff(!Log.off); ls.classList.toggle('on', !Log.off); Sound.click(); }); lr.appendChild(ls); list.appendChild(lr);
-    const ln = document.createElement('div'); ln.className = 'pnote'; ln.textContent = '面白いかどうかを確かめるために、開いた日時、遊び方・回数・時間・結果、シェアを押したか、不具合、スマホの種類と画面の大きさ、どのリンクから来たかを記録しています。名前・連絡先・場所は記録しません。テストが終わったら消します。'; list.appendChild(ln);
+    const ln = document.createElement('div'); ln.className = 'pnote'; ln.textContent = '面白いかどうかを確かめるために、開いた日時、遊び方・回数・時間・結果、シェアを押したか、不具合、スマホの種類と画面の大きさ、どのリンクから来たかを記録しています。名前・連絡先・場所は記録しません。記録は Higgsfield のサーバーに置いて、作った人だけが見ます。テストが終わったら消します。'; list.appendChild(ln);
     const sb = document.createElement('button'); sb.className = 'btn'; sb.style.fontSize = '16px'; sb.textContent = '感想を送る（名前は出ません）'; sb.addEventListener('click', () => { closePanel('setPanel'); openSay(); }); list.appendChild(sb);
   }
   const how = document.createElement('button'); how.className = 'btn'; how.textContent = '遊び方をもう一度見る'; how.style.fontSize = '16px';
@@ -3620,7 +3620,7 @@ function buildSettings() {
   del.addEventListener('click', () => { Sound.click(); $('resetBox').classList.remove('hidden'); });
   list.appendChild(del);
   const lk = document.createElement('div'); lk.className = 'sitelinks';   // プライバシーポリシーは、アプリの中からも開けるようにしておく（App Storeの決まり）
-  for (const [t, page] of [['プライバシーポリシー', 'privacy.html'], ['お問い合わせ', ''], ['特定商取引法に基づく表記', 'tokushoho.html'], ['ライセンス', null]]) {
+  for (const [t, page] of [...(WEB ? [] : [['プライバシーポリシー', 'privacy.html'], ['お問い合わせ', ''], ['特定商取引法に基づく表記', 'tokushoho.html']]), ['ライセンス', null]]) {   // お試しWeb版は、売るものも広告もなく、記録の説明はすぐ上にあるので、ライセンスだけ
     const b = document.createElement('button'); b.className = 'linkbtn'; b.textContent = t;
     b.addEventListener('click', () => { if (page === null) { $('licText').textContent = LICENSES; openPanel('licPanel'); return; } Sound.click(); Ads.open(SITE_URL + page); }); lk.appendChild(b);
   }
